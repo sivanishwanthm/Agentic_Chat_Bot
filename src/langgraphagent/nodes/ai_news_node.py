@@ -2,7 +2,6 @@ from tavily import TavilyClient
 from langchain_core.prompts import ChatPromptTemplate
 import os
 import tempfile
-from datetime import datetime
 
 
 class AINewsNode:
@@ -90,18 +89,11 @@ class AINewsNode:
         # Ensure directory exists
         os.makedirs(temp_dir, exist_ok=True)
 
-        # --- Use local system time (no timezone label) ---
-        # timestamp = datetime.now().strftime("%Y-%m-%d %I:%M %p")
-
         # ✅ Write markdown file cleanly
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"# 🧠 {frequency.capitalize()} AI News Summary\n\n")
             f.write(summary)
-            f.write(f"\n\n---\n🕒 Last updated: {timestamp}\n")
 
         print(f"✅ Saved AI News summary at: {filename}")
         self.state["filename"] = filename
         return self.state
-
-
-
