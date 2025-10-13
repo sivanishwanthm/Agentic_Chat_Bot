@@ -31,3 +31,5 @@ pytube
 numexpr
 huggingface_hub
 langgraph
+streamlit
+tavily-python
