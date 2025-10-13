@@ -82,35 +82,31 @@ class AINewsNode:
         state['summary'] = response.content
         self.state['summary'] = state['summary']
         return self.state
-  
-
-    def save_result(self, state):
+   def save_result(self, state):
         """
         Save summarized AI news to a temp file (works locally & on Streamlit Cloud).
         """
         frequency = self.state['frequency']
         summary = self.state['summary']
-
+    
         # ✅ Universal path — Streamlit Cloud safe
         temp_dir = tempfile.gettempdir()
         filename = os.path.join(temp_dir, f"{frequency}_summary.md")
-
+    
         # Ensure directory exists
         os.makedirs(temp_dir, exist_ok=True)
-
-
+    
         # --- Just use local system time (no timezone label) ---
         timestamp = datetime.now().strftime("%Y-%m-%d %I:%M %p")
 
-        f.write(f"\n\n---\n🕒 Last updated: {timestamp}\n")
-
-
+        # ✅ Write markdown file cleanly
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"# {frequency.capitalize()} AI News Summary\n\n")
             f.write(summary)
-            f.write(f"\n\n---\n🕒 Last updated: {timestamp} (IST)\n")
-
+            f.write(f"\n\n---\n🕒 Last updated: {timestamp}\n")
+    
         print(f"✅ Saved AI News summary at: {filename}")
         self.state["filename"] = filename
         return self.state
+
 
