@@ -79,25 +79,5 @@ class DisplayResultStreamlit:
 
                 except Exception as e:
                     st.error(f"An error occurred: {str(e)}")
-        # elif usecase == "AI News":
-        #     frequency = self.user_message.strip().lower()
-        #     with st.spinner(f"Fetching {frequency.capitalize()} AI News... ⏳"):
-        #         # ✅ Properly structured state dict
-        #         result = graph.invoke({
-        #             "messages": [
-        #                 {"role": "user", "content": frequency}
-        #             ]
-        #         })
-        #         try:
-        #             AI_NEWS_PATH = os.path.join(tempfile.gettempdir(), f"{frequency}_summary.md")
-
-        #             if os.path.exists(AI_NEWS_PATH):
-        #                 with open(AI_NEWS_PATH, "r", encoding="utf-8") as file:
-        #                     markdown_content = file.read()
-        #                 st.markdown(markdown_content, unsafe_allow_html=True)
-        #                 st.success(f"✅ Showing {frequency.capitalize()} AI News Summary!")
-        #             else:
-        #                 st.warning(f"⚠️ No {frequency} summary found. Try fetching again.")
-        #         except Exception as e:
-        #             st.error(f"An error occurred: {str(e)}")
+       
 
