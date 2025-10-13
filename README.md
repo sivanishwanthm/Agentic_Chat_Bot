@@ -32,3 +32,6 @@ Integrates Tavily API for web-enabled responses — your AI assistant can fetch 
 📰 3. AI News Explorer
 
 Automatically fetches the latest AI-related news updates from trusted web sources, filtered by Daily, Weekly, or Monthly timeframe.
+
+You can try here with your API Keys(OpenAI Or Groq):
+https://sivanishwanthm-agentic-chat-bot-app-u9eugp.streamlit.app/
