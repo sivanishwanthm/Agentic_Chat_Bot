@@ -21,14 +21,12 @@ def load_langgraph_agenticai_app():
         st.error("Error: Failed to load user input from the UI.")
         return
 
-    # ✅ Handle user message or AI News timeframe
     user_message = None
     if st.session_state.get("IsFetchButtonClicked", False) and st.session_state.get("timeframe"):
         user_message = st.session_state["timeframe"].strip().lower()
     else:
         user_message = st.chat_input("Enter your message:")
 
-    # ✅ Only run logic if there's actual input
     if user_message:
         try:
             # Configure the correct LLM based on user selection
@@ -60,11 +58,9 @@ def load_langgraph_agenticai_app():
             try:
                 graph = graph_builder.setup_graph(usecase)
                 
-                # ✅ Render result safely with spinner
                 with st.spinner(f"Running {usecase}... ⏳"):
                     DisplayResultStreamlit(usecase, graph, user_message).display_result_on_ui()
 
-                # ✅ Reset the fetch flag right AFTER rendering
                 if usecase == "AI News":
                     st.session_state["IsFetchButtonClicked"] = False
                     st.session_state["timeframe"] = ""
