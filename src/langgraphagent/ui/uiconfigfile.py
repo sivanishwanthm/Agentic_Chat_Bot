@@ -3,7 +3,9 @@ from configparser import ConfigParser
 class Config:
     def __init__(self, config_file="./src/langgraphagent/ui/streamlitui/uiconfigfile.ini"):
         self.config = ConfigParser()
-        self.config.read(config_file)
+        #self.config.read(config_file)
+        with open(config_file, "r", encoding="utf-8") as f:
+            self.config.read_file(f)
 
     def get_llm_options(self):
         return self.config["DEFAULT"].get("LLM_OPTIONS").split(", ")
