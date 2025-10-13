@@ -210,34 +210,53 @@ class DisplayResultStreamlit:
                     with st.chat_message("assistant"):
                         st.write(message.content)
 
-        elif usecase == "AI News":
-            frequency = self.user_message
-            with st.spinner("📰 Fetching and summarizing AI news..."):
-                result = graph.invoke({"messages": frequency})
-                try:
-                    # ✅ Use universal temp directory
-                    temp_dir = tempfile.gettempdir()
-                    AI_NEWS_PATH = os.path.join(temp_dir, f"{frequency.lower()}_summary.md")
 
-                    with open(AI_NEWS_PATH, "r", encoding="utf-8") as file:
-                        markdown_content = file.read()
+                elif usecase == "AI News":
+                    frequency = self.user_message.strip().lower()  # ✅ ensure clean lowercase
+                    with st.spinner(f"Fetching {frequency.capitalize()} AI News... ⏳"):
+                        result = graph.invoke({"messages": [{"content": frequency}]})  # ✅ send as dict (not plain string)
+                        try:
+                            # ✅ unified temp path
+                            AI_NEWS_PATH = os.path.join(tempfile.gettempdir(), f"{frequency}_summary.md")
 
-                    # Display markdown in Streamlit
-                    st.markdown(markdown_content, unsafe_allow_html=True)
+                            if os.path.exists(AI_NEWS_PATH):
+                                with open(AI_NEWS_PATH, "r", encoding="utf-8") as file:
+                                    markdown_content = file.read()
+                                st.markdown(markdown_content, unsafe_allow_html=True)
+                                st.success(f"✅ Showing {frequency.capitalize()} AI News Summary!")
+                            else:
+                                st.warning(f"⚠️ No {frequency} summary found. Try fetching again.")
+                        except Exception as e:
+                            st.error(f"An error occurred: {str(e)}")
 
-                    # Optional: add download button
-                    st.download_button(
-                        label=f"📥 Download {frequency.capitalize()} AI News Summary",
-                        data=markdown_content,
-                        file_name=f"{frequency}_summary.md",
-                        mime="text/markdown",
-                        use_container_width=True,
-                    )
+        # elif usecase == "AI News":
+        #     frequency = self.user_message
+        #     with st.spinner("📰 Fetching and summarizing AI news..."):
+        #         result = graph.invoke({"messages": frequency})
+        #         try:
+        #             # ✅ Use universal temp directory
+        #             temp_dir = tempfile.gettempdir()
+        #             AI_NEWS_PATH = os.path.join(temp_dir, f"{frequency.lower()}_summary.md")
 
-                except FileNotFoundError:
-                    st.error(f"⚠️ Summary not generated or file not found: {AI_NEWS_PATH}")
-                except Exception as e:
-                    st.error(f"An error occurred: {str(e)}")
+        #             with open(AI_NEWS_PATH, "r", encoding="utf-8") as file:
+        #                 markdown_content = file.read()
+
+        #             # Display markdown in Streamlit
+        #             st.markdown(markdown_content, unsafe_allow_html=True)
+
+        #             # Optional: add download button
+        #             st.download_button(
+        #                 label=f"📥 Download {frequency.capitalize()} AI News Summary",
+        #                 data=markdown_content,
+        #                 file_name=f"{frequency}_summary.md",
+        #                 mime="text/markdown",
+        #                 use_container_width=True,
+        #             )
+
+        #         except FileNotFoundError:
+        #             st.error(f"⚠️ Summary not generated or file not found: {AI_NEWS_PATH}")
+        #         except Exception as e:
+        #             st.error(f"An error occurred: {str(e)}")
 
 
 
