@@ -82,18 +82,16 @@ class AINewsNode:
         frequency = self.state['frequency']
         summary = self.state['summary']
 
-        # ✅ Universal path — Streamlit Cloud safe
         temp_dir = tempfile.gettempdir()
         filename = os.path.join(temp_dir, f"{frequency}_summary.md")
 
         # Ensure directory exists
         os.makedirs(temp_dir, exist_ok=True)
 
-        # ✅ Write markdown file cleanly
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"# 🧠 {frequency.capitalize()} AI News Summary\n\n")
             f.write(summary)
 
-        print(f"✅ Saved AI News summary at: {filename}")
+        print(f" Saved AI News summary at: {filename}")
         self.state["filename"] = filename
         return self.state
