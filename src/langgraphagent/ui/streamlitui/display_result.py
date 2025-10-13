@@ -15,7 +15,6 @@ class DisplayResultStreamlit:
         graph = self.graph
         user_message = self.user_message
 
-        # 🔹 Basic Chatbot
         if usecase == "Basic Chatbot":
             for event in graph.stream({"messages": ("user", user_message)}):
                 for value in event.values():
@@ -24,7 +23,6 @@ class DisplayResultStreamlit:
                     with st.chat_message("assistant"):
                         st.write(value["messages"].content)
 
-        # 🔹 Chatbot With Web
         elif usecase == "Chatbot With Web":
             initial_state = {"messages": [user_message]}
             res = graph.invoke(initial_state)
@@ -40,11 +38,11 @@ class DisplayResultStreamlit:
                 elif isinstance(message, AIMessage) and message.content:
                     with st.chat_message("assistant"):
                         st.write(message.content)
-          # 🔹 AI News
+
         elif usecase == "AI News":
             frequency = self.user_message.strip().lower()
             with st.spinner(f"Fetching {frequency.capitalize()} AI News... ⏳"):
-                # ✅ Properly structured message dict
+             
                 result = graph.invoke({
                     "messages": [
                         {"role": "user", "content": frequency}
@@ -52,7 +50,6 @@ class DisplayResultStreamlit:
                 })
 
                 try:
-                    # ✅ Extract summary directly from LangGraph result
                     summary = None
                     if isinstance(result, dict):
                         summary = (
@@ -61,7 +58,6 @@ class DisplayResultStreamlit:
                             or result.get("values", {}).get("summary")
                         )
 
-                    # ✅ Fallback to reading saved file
                     AI_NEWS_PATH = os.path.join(tempfile.gettempdir(), f"{frequency}_summary.md")
 
                     if summary:
