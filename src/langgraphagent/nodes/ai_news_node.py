@@ -4,6 +4,7 @@ import os
 import tempfile
 from datetime import datetime
 import pytz  # make sure it's installed: pip install pytz
+from datetime import datetime
 
 
 class AINewsNode:
@@ -97,9 +98,12 @@ class AINewsNode:
         # Ensure directory exists
         os.makedirs(temp_dir, exist_ok=True)
 
-        # Optional: add timestamp
-        ist = pytz.timezone("Asia/Kolkata")
-        timestamp = datetime.now(ist).strftime("%Y-%m-%d %I:%M %p")
+
+        # --- Just use local system time (no timezone label) ---
+        timestamp = datetime.now().strftime("%Y-%m-%d %I:%M %p")
+
+        f.write(f"\n\n---\n🕒 Last updated: {timestamp}\n")
+
 
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"# {frequency.capitalize()} AI News Summary\n\n")
