@@ -11,7 +11,6 @@ class LoadStreamlitUI:
         st.set_page_config(page_title=self.config.get_page_title(), layout="wide")
         st.header(self.config.get_page_title())
 
-        # ✅ Ensure session keys always exist
         if "IsFetchButtonClicked" not in st.session_state:
             st.session_state["IsFetchButtonClicked"] = False
         if "timeframe" not in st.session_state:
