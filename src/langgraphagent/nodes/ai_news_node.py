@@ -1,5 +1,9 @@
 from tavily import TavilyClient
 from langchain_core.prompts import ChatPromptTemplate
+import os
+import tempfile
+from datetime import datetime
+import pytz  # make sure it's installed: pip install pytz
 
 
 class AINewsNode:
@@ -77,13 +81,41 @@ class AINewsNode:
         state['summary'] = response.content
         self.state['summary'] = state['summary']
         return self.state
-    
-    def save_result(self,state):
+  
+
+    def save_result(self, state):
+        """
+        Save summarized AI news to a temp file (works locally & on Streamlit Cloud).
+        """
         frequency = self.state['frequency']
         summary = self.state['summary']
-        filename = f"./AINews/{frequency}_summary.md"
-        with open(filename, 'w') as f:
+
+        # ✅ Universal path — Streamlit Cloud safe
+        temp_dir = tempfile.gettempdir()
+        filename = os.path.join(temp_dir, f"{frequency}_summary.md")
+
+        # Ensure directory exists
+        os.makedirs(temp_dir, exist_ok=True)
+
+        # Optional: add timestamp
+        ist = pytz.timezone("Asia/Kolkata")
+        timestamp = datetime.now(ist).strftime("%Y-%m-%d %I:%M %p")
+
+        with open(filename, "w", encoding="utf-8") as f:
             f.write(f"# {frequency.capitalize()} AI News Summary\n\n")
             f.write(summary)
-        self.state['filename'] = filename
+            f.write(f"\n\n---\n🕒 Last updated: {timestamp} (IST)\n")
+
+        print(f"✅ Saved AI News summary at: {filename}")
+        self.state["filename"] = filename
         return self.state
+
+#     # def save_result(self,state):
+#     #     frequency = self.state['frequency']
+#     #     summary = self.state['summary']
+#     #     filename = f"./AINews/{frequency}_summary.md"
+#     #     with open(filename, 'w') as f:
+#     #         f.write(f"# {frequency.capitalize()} AI News Summary\n\n")
+#     #         f.write(summary)
+#     #     self.state['filename'] = filename
+#     #     return self.state
